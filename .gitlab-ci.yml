@@ -1,16 +1,15 @@
-﻿stages:
-  - validate
+stages:
   - test
 
-validate:
-  image: php:8.2-cli
-  script:
-    - php -v
-    - echo CI_VALIDATION_OK
+variables:
+  COMPOSER_CACHE_DIR: "/tmp/composer-cache"
 
 test:
+  stage: test
   image: php:8.2-cli
+  before_script:
+    - apt-get update && apt-get install -y git unzip
+    - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+    - composer install --no-interaction --prefer-dist --no-progress
   script:
-    - composer validate --no-check-publish 2>/dev/null || echo "composer validate skipped"
-    - echo CI_TEST_OK
-  allow_failure: true
+    - vendor/bin/phpunit
