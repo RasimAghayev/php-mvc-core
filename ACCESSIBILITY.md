@@ -63,9 +63,9 @@ We are aware of the following accessibility barriers:
 
 ## Testing Methodology
 
-We test accessibility using:
+How accessibility is checked:
 
-1. **Automated**: axe-core, Lighthouse, WAVE
+1. **Automated**: none in CI yet. This is a server-side PHP library with no user interface of its own; apps that render HTML with it are responsible for their own axe-core or Lighthouse checks.
 2. **Manual**: Keyboard-only navigation, screen reader testing
 3. **User Testing**: With disability community members (periodic)
 
@@ -73,7 +73,7 @@ We test accessibility using:
 
 If you encounter an accessibility barrier:
 
-1. **GitHub Issue**: Use the [issue template](https://github.com/RasimAghayev/php-mvc-core/issues/new?template=bug.md) with label `accessibility`
+1. **GitHub Issue**: Use the [issue template](https://github.com/RasimAghayev/php-mvc-core/issues/new?template=bug_report.yml) with label `accessibility`
 2. **Email**: accessibility@rasimaghayev.com
 
 Please include:

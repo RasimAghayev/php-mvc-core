@@ -45,13 +45,15 @@ Feature requests are welcome! Create an issue using the **Feature Request** temp
 All feature/fix branches must follow the pattern:
 
 ```
-phase-<n>/<topic>
+<type>/<issue>-<slug>
 ```
 
 Examples:
-- `phase-15/community-standards`
-- `phase-6/upgrade-php-8.3`
-- `phase-8/add-user-authentication`
+- `feat/12-router-groups`
+- `fix/34-request-body-parsing`
+- `docs/56-readme-usage`
+
+`<type>` is one of feat, fix, chore, docs, refactor, test, ci, perf, build, style or security. `<issue>` is the issue number.
 
 Branches are cut from `test` (the integration branch).
 
@@ -78,10 +80,10 @@ Use `!` or `BREAKING CHANGE:` for breaking changes.
 **Before opening a PR, you must run locally and pass:**
 
 ```bash
-make verify
+docker run --rm -v "$PWD":/app -w /app composer:2 sh -c 'composer install && vendor/bin/phpunit'
 ```
 
-This runs: Docker build, lint, static analysis, and tests. **Never use `--no-verify`**.
+This runs: the dependency install and the PHPUnit suite in a container. **Never use `--no-verify`**.
 
 ### PR Checklist
 
@@ -120,23 +122,20 @@ cd php-mvc-core
 # 2. Create feature branch from 'test'
 git fetch origin
 git checkout test
-git checkout -b phase-<n>/<topic>
+git checkout -b <type>/<issue>-<slug>
 
-# 3. Start development environment
-make up
+# 3. Install dependencies in a container
+docker run --rm -v "$PWD":/app -w /app composer:2 install
 
-# 4. Write code inside the container
-make shell  # or use your IDE with Dev Containers
+# 4. Verify before commit
+docker run --rm -v "$PWD":/app -w /app composer:2 sh -c 'composer install && vendor/bin/phpunit'
 
-# 5. Verify before commit
-make verify
-
-# 6. Commit (Conventional Commits)
+# 5. Commit (Conventional Commits)
 git add .
 git commit -m "feat(scope): description"
 
-# 7. Push and open PR to 'test'
-git push origin phase-<n>/<topic>
+# 6. Push and open PR to 'test'
+git push origin <type>/<issue>-<slug>
 # Open PR via GitHub UI or: gh pr create --base test
 ```
 
@@ -149,10 +148,9 @@ projects/worktrees/php-mvc-core/
 
 ## Code Style & Standards
 
-- **Language-specific**: Follow the toolchain for your stack (see `docs/DEVELOPMENT.md`)
-- **Linting**: `make lint` must pass
-- **Static Analysis**: `make analyze` must pass
-- **Tests**: `make test` must pass with coverage threshold
+- **PHP**: 8.2 or newer (see `composer.json`)
+- **Syntax**: `php -l` must pass for every changed file
+- **Tests**: `vendor/bin/phpunit` must pass
 - **No Dead Code**: Remove unused code after each upgrade
 
 ## Review Process
